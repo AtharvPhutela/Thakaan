@@ -1,0 +1,55 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+.idea/
+*.iml
+.cxx/
+.externalNativeBuild/
+
+# Secrets (OpenAQ key etc.)
+.env
+*.key
+secrets.properties
+
+# Heavy staged assets: move via adb (or the Office Kit), list them in docs/ASSETS.md
+assets/models/
+assets/osm/*.pbf
+assets/osm/*.osm
+*.litertlm
+*.tflite
+*.onnx
+*.dlc
+*.bin
+*.pbf
+
+# Recordings that may hold health or location data (keep the held-out session OUT of git)
+recordings/
+*.mp4
+*.wav
+
+# smoke-test probe build output (APK + debug keystore)
+tools/smoketest/build/
+
+console/viewer_qr.svg
+
+# Face landmarker model (staged locally, listed in docs/ASSETS.md)
+app/src/main/assets/models/*.task
+
+# trained/exported model files; regenerate with tools/models/train_models.py
+app/src/main/assets/models/*.tflite
+app/src/main/assets/models/*.json
+
+# shade source windows (large, third-party data; see docs/ASSETS.md)
+assets/shade_src/
+!app/src/main/assets/chhaya/shade_h3.bin
+.kotlin/
+assets/osm/*.log
+
+# Third-party scraped image sets (not ours to redistribute)
+roboflow.zip
+roboflow/
