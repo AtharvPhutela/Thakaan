@@ -728,40 +728,40 @@ The pitch deck (10 slides, built from real app screens) and the idea document ar
 5. **Depth:** ECTemp Kalman filter with a Gagge prior, Liljegren WBGT, CUSUM brain battery, GNSS sky view, strain-aware offline routing, template alert lines with a wording guard.
 6. **Honesty:** truth labels on every number, a safety invariant with guard switches, 7/7 reference vectors, a tamper-evident log, and the limits named on the deck.
 
-### The pitch deck (`Thakaan — iQOO Hackathon 2026.pdf`)
+### The pitch deck (`Thakaan — iQOO Builders Cup.pdf`)
 
-A 15-slide deck, Team Chole Bhature, Bengaluru, 9 to 11 Oct 2026. It follows the story arc above and states **no accuracy figure**, which is consistent with the claim ledger. Slide to section map:
+A 19-slide deck for the iQOO Builders Cup · India Edition (Open Innovation), Team Chole Bhature, updated 20 Dec 2026. It follows the story arc above and states **no accuracy figure**, which is consistent with the claim ledger. Slide to section map:
 
 | Slide | Title | Bible section |
 | --- | --- | --- |
 | 1 | Cover: tagline, team, event | Vision |
 | 2 | The problem, and the red-light spike | Problem and users |
 | 3 | The idea: one phone, no wearable, fully offline | Vision |
-| 4 | Three watchers, one score, one action | System architecture; Risk engine |
+| 4 | Four watchers, one score, one action | System architecture; Risk engine |
 | 5 | Eleven sensors, all inside the phone | The eleven sensors |
-| 6 | Four levels, never a temperature; anchors; no flicker | Risk engine; Interventions |
+| 6 | Four levels, never a temperature; anchors; no "ride anyway" button | Risk engine; Interventions |
 | 7 | Watcher 1, Body: fingertip pulse, ECTemp 7/7, heat-balance prior, 38.5 °C | Body model |
 | 8 | Watcher 2, Brain: tremor, tapping, speech code, symptoms, CUSUM | Neurological and behavioural vectors |
 | 9 | Watcher 3, Sun: light and colour, satellite sky view, WBGT, "when unsure, assume worse" | Environmental and exposure vectors |
-| 10 | Chhaya Route: the cost formula and the budget per level | Chhaya Route |
-| 11 | Map layers: shade, pollution, flooding, traffic and signal, crew mesh | Chhaya Route; Additional features 7 |
-| 12 | Built for the iQOO 15: what runs where, the LLM guardrail | On-device AI and runtime stack |
-| 13 | Models: five made by us, five converted | On-device AI and runtime stack |
-| 14 | Privacy: the worker owns the data, no INTERNET permission | Data, privacy, consent |
-| 15 | The vision: platforms, compliance, government | Where this goes |
+| 10 | Riding safety: before, during and after every ride | Riding safety (v4) |
+| 11 | Road warnings: sleep clock, low-sun glare, speed coach, be seen | Riding safety (v4), items 9 to 12 |
+| 12 | Pedestrians: wrong-way warning, 30 km/h zones, "Someone is hurt" | Pedestrian safety (v4) |
+| 13 | Chhaya Route: the cost formula and the budget per level | Chhaya Route |
+| 14 | Map layers: shade, pollution, flooding, pedestrian zones, crew mesh | Chhaya Route; Additional features 7 |
+| 15 | What runs where on the phone, the LLM guardrail | On-device AI and runtime stack |
+| 16 | Models: five made by us, five converted | On-device AI and runtime stack |
+| 17 | Budget phones and evidence: 629 tests, Android 8.0+, optional watch | Budget phones |
+| 18 | Privacy: the worker owns the data, no INTERNET permission | Data, privacy, consent |
+| 19 | The vision: platforms, compliance, government; next, a 50-rider pilot | Where this goes |
 
-**Where the deck's wording does not match the code or the phone.** Fix these before presenting; the code and the phone are the source of truth.
+**Where the deck's wording is stronger than the code or the phone.** The code and the phone are the source of truth; check these before presenting.
 
-1. **Track (cover).** The cover says Open Innovation; `DECISIONS.md` locked HealthTech. Confirm which was submitted.
-2. **Speech code (slides 8 and 12).** The deck says "on-device Whisper-tiny" and lists kn. The Quick check speech step uses the **Vosk digit grammar**, which has English-India and Hindi models only. Whisper-tiny runs in the Speech lab as an advisory second opinion, is weak in Hindi and weaker in Kannada, and never changes a level. Neither has been tried with a real voice.
-3. **Lambda (slide 10).** The deck (and `DECISIONS.md`) say λ rises to 3 by score 75. The code has `MAX_LAMBDA = 6.0`, reached at TSS 75, with floors of 1.0 at Warming and 2.5 at Strained. The Bible's figure of 6 is the as-built one.
-4. **Shade layer (slides 10 and 11).** The deck describes the H3 satellite-height grid as the shade map. The default map layer is the **OSM footprint** layer; the satellite-height layer is opt-in, modelled, and checked against no real light.
-5. **Light sensor rate (slide 5).** The deck says about 5 Hz; the phone measured 10 Hz.
-6. **Measured corrections (slide 11).** "Riders' light and satellite readings correct it" is true only on the rider's own phone. Sharing shade readings between phones is design only.
-7. **Check length (slide 8).** "A ~90-second check" holds for the delivery pickup check (about 87 s). The Quick check is 87 to 125 s depending on the kind of work (140 s with the speech step), and none was stopwatch-timed (`METRICS.md` rows 4 and 5).
-8. **Privacy (slide 14).** "Follows DPDP Act 2023 principles" and "Light and sky readings: anonymised, snapped to map cells" go further than the build. Per-feature consent screens, a consent log and erase-my-data are **not built**, and the shade-reading upload is **not built**. Say "designed toward DPDP principles; consent and erase-my-data are not built yet".
-9. **Models (slide 13).** "5 models we made" includes POS, which is a colour-maths method, not a learned model. The four learned models (activity CNN, SCG denoiser, strain GRU, line-of-sight trees) were trained on **simulated data**, run as shadow models, and never decide a level. The slide's own footer ("maths models set the level; AI gives a second opinion") is correct.
-10. **Vision (slide 15).** "A mandated safeguard under gig-worker welfare rules" and "built into delivery apps" are aspirations. The payer is undecided (ticket #62), and nothing in the repo records an agreement with a platform, insurer or board. The signed log shows rest, water and shade breaks that the app recorded; the hash chain proves no edits after recording, not that the observation was true.
+1. **Light and sky readings (slide 18).** "Anonymised, snapped to map cells" describes a design. The shade-reading upload is **not built**, and neither are per-feature consent screens, a consent log or erase-my-data.
+2. **Measured corrections (slide 14).** "Your own light and satellite readings sharpen it" is true only on the rider's own phone. Sharing shade readings between phones is design only.
+3. **Models (slide 16).** "5 models we made" includes POS, which is a colour-maths method, not a learned model. The four learned models (activity CNN, SCG denoiser, strain GRU, line-of-sight trees) were trained on **simulated data**, run as shadow models, and never decide a level. The slide's own footer ("maths models drive the warnings; AI gives a second opinion") is correct.
+4. **Evidence (slide 17).** "2 GB memory is enough" and the "Android 8.0 · 2 GB / 14 / 16" row rest on the team's own device runs, which are not carried into this repository. Say what was tried on each.
+5. **Not measured.** Drowsiness and crash detection have no measured accuracy yet, and nothing has been tried on a real ride. The deck does not claim otherwise.
+6. **Vision (slide 19).** "A mandated safeguard" and "built into delivery apps" are aspirations. The payer is undecided (ticket #62), and nothing in the repo records an agreement with a platform, insurer or board. The signed log shows rest, water and shade breaks that the app recorded; the hash chain proves no edits after recording, not that the observation was true.
 
 **Likely reviewer questions**
 
@@ -1088,7 +1088,7 @@ F_e is very large (the road is effectively closed) for an edge with an active re
 | Development-time | A number the team looked at while building, so it may be tuned to. Not validation |
 | Held-out session | A recording or walk nobody tuned against, kept aside for measuring accuracy. None exists yet |
 | REPORTED (metric label) | A figure the team reported by hand with no log kept, so it cannot be reproduced. Say "in our own check" |
-| Pitch deck | The road-safety deck in `docs/road-safety/`; the 15-slide October PDF `Thakaan — iQOO Hackathon 2026.pdf` (Team Chole Bhature) |
+| Pitch deck | The road-safety deck in `docs/road-safety/`; the 19-slide Builders Cup PDF `Thakaan — iQOO Builders Cup.pdf` in the repository root (Team Chole Bhature) |
 | HTP / QNN | Qualcomm Hexagon tensor processor / Qualcomm neural network runtime |
 | Pull-over guard | The spoken prompt to pull over while riding, repeated while the rider keeps moving |
 | Get-Up Vote | Steps, an upright phone and a quick reply that decide whether to believe an "I'm OK" |

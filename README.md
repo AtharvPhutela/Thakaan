@@ -523,7 +523,7 @@ Everything on the path works with the phone in **airplane mode**, and "replay" i
 8. **Ride.** Ride tab, simulated ride: the pickup check says rest at Strained; during the ride a Strained level makes the phone say to pull over. On a phone, a hard knock while moving and then stopping starts the crash countdown.
 9. **Limits.** Shade is computed, the level is an estimate, not a medical device, ECTemp needs a licence; drowsiness and crash detection have no measured accuracy yet.
 
-Slides and demo videos will be added under `docs/`. The 2-minute video script for the challenge is in [`docs/road-safety/README.md`](docs/road-safety/README.md).
+The pitch deck is in the repository root; demo videos will be added under `docs/`. The 2-minute video script for the challenge is in [`docs/road-safety/README.md`](docs/road-safety/README.md).
 
 ---
 
@@ -531,7 +531,7 @@ Slides and demo videos will be added under `docs/`. The 2-minute video script fo
 
 **Team Bhole Chature: Arush Kumar Jain (team leader), Naman Bhandari and Bhavya Garg.** Thakaan started as a heat-strain tool; for the Road Safety Innovation Challenge it was extended for two-wheeler riders, and [what is new](docs/road-safety/) is listed separately.
 
-**Team Chole Bhature** (Atharv Phutela, Bhavya Garg, Bhaskar Kumar Arya) are building Thakaan for the **iQOO Builders Cup · India Edition** (**Finale Dec 26–27, Bengaluru**, *Build on Mobile · Teams of 1 to 3*) targeting the **iQOO 16** — building directly on our offline prototype from the 48-hour iQOO Hackathon 2026 Grand Finale (Bengaluru, 9 to 11 October). The original baseline pitch deck is [`Thakaan — iQOO Hackathon 2026.pdf`](Thakaan%20—%20iQOO%20Hackathon%202026.pdf).
+**Team Chole Bhature** (Atharv Phutela, Bhavya Garg, Bhaskar Kumar Arya) are building Thakaan for the **iQOO Builders Cup · India Edition** (**Finale Dec 26–27, Bengaluru**, *Build on Mobile · Teams of 1 to 3*) targeting the **iQOO 16** — building directly on our offline prototype from the 48-hour iQOO Hackathon 2026 Grand Finale (Bengaluru, 9 to 11 October). The pitch deck is [`Thakaan — iQOO Builders Cup.pdf`](Thakaan%20—%20iQOO%20Builders%20Cup.pdf).
 
 Ownership by role:
 
