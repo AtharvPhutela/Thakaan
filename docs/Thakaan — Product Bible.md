@@ -49,7 +49,7 @@ The first text of this bible described the product as designed. Since then the d
 
 **How to read status.** Three words are used on purpose:
 
-- **Built:** code exists and laptop unit tests pass (620 test cases on 17 Dec 2026, plus the watch app's own tests).
+- **Built:** code exists and laptop unit tests pass (629 test cases on 20 Dec 2026, plus the watch app's own tests).
 - **Seen on the phone:** the first test phone, a high-end Android phone, showed it working.
 - **Seen on the emulator:** an Android emulator showed it working in December 2026 (Android 16, and Android 8.0 with 2 GB of memory and 2 cores for the budget-phone build).
 - **Not verified:** built, but a human, a reference device, a real ride or real outdoor conditions are still needed. Nothing in this class may be claimed as working.

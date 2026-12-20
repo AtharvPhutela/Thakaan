@@ -332,7 +332,7 @@ Results on emulators (December 2026):
 
 | Result | Value |
 |---|---|
-| Unit tests | **620 pass**, 0 fail, 5 skipped by design |
+| Unit tests | **629 pass**, 0 fail, 5 skipped by design |
 | Android 8.0, 2 GB of memory, 2 cores | Setup, sensing, a fall through to the alarm (crew, supervisor, SMS, 112), the pickup check, a ride, vibration and the signal reading all run with no crash. This run found and fixed two crashes that only happen on older Android |
 | Android 16 | The ride screens, "Do not ride now", "Take 5 minutes to rest" and the alarm, captured for the [pitch deck](docs/road-safety/) |
 | Older-Android check | Android lint reports no call that needs a newer Android than 8.0 |
@@ -421,18 +421,53 @@ docs/           product bibles, build map, ticket tracker, device results
 
 ## Installation
 
+You need Android Studio (with its bundled JDK 17 or newer) and Android SDK platform 36. Gradle fetches the NDK (26.1.10909125) on the first build to compile the native WBGT library.
+
 ```bash
-git clone <this-repo-url> thakaan
-cd thakaan
+git clone https://github.com/AtharvPhutela/Thakaan.git
+cd Thakaan
 ```
 
-Set `JAVA_HOME` to Android Studio's bundled `jbr`, connect any Android 8.0 or newer phone with USB debugging on, then:
+Set `JAVA_HOME` to Android Studio's bundled `jbr`, then build the debug APK:
+
+```bash
+./gradlew :app:assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+```
+
+The APK is about 131 MB. It holds 32-bit and 64-bit ARM libraries; the NPU, GPU and Gemma paths are only used on a 64-bit Android 13+ phone, everything else runs on the CPU.
+
+### Run on a phone
+
+Connect any Android 8.0 or newer phone with USB debugging on, then:
 
 ```bash
 ./gradlew :app:installDebug
 ```
 
-The debug build also compiles the native WBGT library for 32-bit and 64-bit ARM.
+### Run on an emulator
+
+The app ships ARM libraries only, so the emulator image must be able to run ARM code.
+
+1. In Android Studio open **Device Manager**, then **Create Virtual Device**, and pick a phone profile such as Pixel 6.
+2. Pick the system image: **arm64-v8a** on an Apple Silicon or other ARM computer, or an **x86_64 "Google APIs"** image on Android 11 (API 30) or newer on an Intel or AMD computer (those images translate ARM apps). A plain 32-bit x86 image will not run it.
+3. Start the virtual device and check that `adb devices` lists it.
+4. Install and open the app:
+
+```bash
+./gradlew :app:installDebug
+adb shell am start -n com.thakaan/.MainActivity
+```
+
+   You can also install the built file with `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+
+What works on an emulator:
+
+- **Replay and the alerts.** The Home screen's replay, the strain gauge, the alerts and Chhaya Route need no sensors.
+- **Simulated ride.** The Ride tab has a simulated ride. For a GPS ride, use the emulator's **Extended controls (...) > Location** to play a route or a GPX file.
+- **Diagnostics.** ECTemp vectors, the six safety checks and model loading run on the CPU. The NPU and GPU rows say so when the image does not support them.
+- **Airplane mode.** `adb shell cmd connectivity airplane-mode enable` shows that nothing needs the internet.
+
+What does not: the fingertip and face checks need a real camera view of a finger or face, motion checks need a real phone, and the "someone is hurt" alert needs a second device or emulator to receive it. These steps have not been re-run from a fresh clone. The project's emulator results (Android 14, and Android 8.0 with 2 GB of memory) are listed in [`docs/road-safety/Idea.md`](docs/road-safety/Idea.md).
 
 **Large assets are not committed.** Model files, OSM extracts and API keys are git-ignored; see [`docs/ASSETS.md`](docs/ASSETS.md). Without the face model the app still runs: the face step says "face model not installed" and can be skipped. Speech and Gemma models are pushed with `adb`:
 
@@ -456,7 +491,7 @@ On the phone tap *Copy status for console*, then paste into the console page. Th
 ## Testing
 
 ```bash
-./gradlew :app:testDebugUnitTest      # laptop unit tests (620), including the safety property test
+./gradlew :app:testDebugUnitTest      # laptop unit tests (629), including the safety property test
 ./gradlew :app:lintDebug              # flags any call that needs a newer Android than 8.0
 node console/verify_test.js           # console chain verifier against Kotlin-generated fixtures
 ```
@@ -488,7 +523,7 @@ Everything on the path works with the phone in **airplane mode**, and "replay" i
 8. **Ride.** Ride tab, simulated ride: the pickup check says rest at Strained; during the ride a Strained level makes the phone say to pull over. On a phone, a hard knock while moving and then stopping starts the crash countdown.
 9. **Limits.** Shade is computed, the level is an estimate, not a medical device, ECTemp needs a licence; drowsiness and crash detection have no measured accuracy yet.
 
-The 2-minute video script for the challenge is in [`docs/road-safety/README.md`](docs/road-safety/README.md).
+Slides and demo videos will be added under `docs/`. The 2-minute video script for the challenge is in [`docs/road-safety/README.md`](docs/road-safety/README.md).
 
 ---
 
@@ -498,7 +533,7 @@ The 2-minute video script for the challenge is in [`docs/road-safety/README.md`]
 
 **Team Chole Bhature** (Atharv Phutela, Bhavya Garg, Bhaskar Kumar Arya) are building Thakaan for the **iQOO Builders Cup · India Edition** (**Finale Dec 26–27, Bengaluru**, *Build on Mobile · Teams of 1 to 3*) targeting the **iQOO 16** — building directly on our offline prototype from the 48-hour iQOO Hackathon 2026 Grand Finale (Bengaluru, 9 to 11 October). The original baseline pitch deck is [`Thakaan — iQOO Hackathon 2026.pdf`](Thakaan%20—%20iQOO%20Hackathon%202026.pdf).
 
-Ownership by role (names are not yet assigned to roles in [`docs/DECISIONS.md`](docs/DECISIONS.md)):
+Ownership by role:
 
 | Role | Owns |
 |---|---|
@@ -539,7 +574,7 @@ Ownership by role (names are not yet assigned to roles in [`docs/DECISIONS.md`](
 - [`docs/road-safety/`](docs/road-safety/): the idea document, pitch deck (printed from `deck.html`, with real app screens) and demo video script for the Road Safety Innovation Challenge 2027
 - [`docs/Thakaan — Product Bible.md`](docs/Thakaan%20—%20Product%20Bible.md): intent, vectors, formulas, UX, demo and privacy (source of truth on *why*)
 - [`docs/Thakaan — Product Bible, Simplified.md`](docs/Thakaan%20—%20Product%20Bible%2C%20Simplified.md): the same product in plain words
-- [`docs/Thakaan — Build Map v1.md`](docs/Thakaan%20—%20Build%20Map%20v1.md): 77 tickets in strict dependency order, including the riding-safety, budget-phone and pedestrian work (source of truth on *execution*)
+- [`docs/Thakaan — Build Map v1.md`](docs/Thakaan%20—%20Build%20Map%20v1.md): 81 tickets in strict dependency order, including the riding-safety, budget-phone and pedestrian work (source of truth on *execution*)
 - [`docs/TICKETS.md`](docs/TICKETS.md): live checklist
 - [`docs/Thakaan-Architecture.html`](docs/Thakaan-Architecture.html): the architecture diagram and a built-vs-verified ledger
 - [`docs/Thakaan-Inside.html`](docs/Thakaan-Inside.html): every sensor, model and formula, in plain words, with a score playground

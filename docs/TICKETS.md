@@ -4,7 +4,7 @@ Generated from `docs/Thakaan — Build Map v1.md` (81 tickets: #1 to #65 from th
 
 Owner: A = Body, B = Brain + World, C = Systems + Demo, all = shared. Priority: 🟥 CORE · 🟨 SUPPORTING · ⬜ SEED. Light: ⚪ PRE-BUILD · 🟢 GREEN · 🔴 RED-OK.
 
-**Status note:** `[~]` = code written and laptop unit tests green (620 on 17 Dec 2026), but the device-only part (camera, GNSS, light sensor, speech, haptics, a real ride, a real budget phone, human-in-the-loop) is untested. #41 is `[x]` because its Test runs on the laptop (1,500 random degraded shifts, guard-off-must-fail proofs). Tickets 9-11, 13-21, 24-27, 29, 32-40, 42, 46-48, 50, 54 are in this state. What the first test phone showed, and what the emulator showed in December, is in the Product Bible's "Build status" table.
+**Status note:** `[~]` = code written and laptop unit tests green (629 on 20 Dec 2026), but the device-only part (camera, GNSS, light sensor, speech, haptics, a real ride, a real budget phone, human-in-the-loop) is untested. #41 is `[x]` because its Test runs on the laptop (1,500 random degraded shifts, guard-off-must-fail proofs). Tickets 9-11, 13-21, 24-27, 29, 32-40, 42, 46-48, 50, 54 are in this state. What the first test phone showed, and what the emulator showed in December, is in the Product Bible's "Build status" table.
 
 
 ## Phase 0: Pre-build decisions and foundations

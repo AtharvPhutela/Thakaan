@@ -53,3 +53,13 @@ assets/osm/*.log
 # Third-party scraped image sets (not ours to redistribute)
 roboflow.zip
 roboflow/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Editor and local tool config
+.vscode/
+.claude/
+.mcp.json
+CLAUDE.md
